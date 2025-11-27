@@ -10,5 +10,6 @@ class Task extends Model
         'descripation',
         'title',
         'created_at',
+        'status',
     ];
 }

@@ -20,7 +20,7 @@
 <div class="container">
 <h2>Task List </h2> 
 
-     <button type="submit" class="btn btn-primary" style="float:left;">Add</button>
+     <a href="<?php echo url('task-add');  ?>" type="button" class="btn btn-success" style="float: right;">ADD Task</a>
     
     @if (session('success'))
             <div class="alert alert-success" role="alert">
@@ -44,20 +44,30 @@
         <th>Title</th>
         <th>Descripation</th>
         <th>Created at</th>
-        <th>Actions</th>
+        <th>status</th>
+        <th>Action</th>
       </tr>
     </thead>
     <tbody>
    <?php 
-    foreach ($data as $key => $value) {
+   echo count($data);
+    foreach ($data as $key => $row) {
     ?>
     <tr>
-   
-    <td> <?php echo $value['title'];  ?> </td> 
-    <td> <?php echo $value['descripation'];  ?> </td>
-    <td> <?php echo date('d-m-Y h:m',strtotime($value['created_at']));  ?> </td>
-     <td> <a href="list.php" type="button" class="btn btn-primary">Updated</a>
-          <a href="<?php echo url('task-delete',$value['id']);  ?>" type="button" class="btn btn-danger">Delete</a>
+       
+    <td> <?php echo $row['title'];  ?> </td> 
+    <td> <?php echo $row['descripation'];  ?> </td>
+    <td> <?php echo date('d-m-Y h:m',strtotime($row['created_at']));  ?> </td>
+    <td> <?php $status= $row['status'];
+         if ($status==0) {
+            echo "Inprogess";
+                      }elseif ($status==1) {
+                          echo "Completed";
+                      }else{
+                        echo "Failed";
+                    } ?> </td>
+     <td> <a href="list.php" type="button" class="btn btn-primary">Edit</a>
+          <a href="<?php echo url('task-delete',$row['id']);  ?>" type="button" class="btn btn-danger">Delete</a>
      </td>
 
     </tr>
